@@ -1,0 +1,5 @@
+db-uri = "postgres://authenticator:e2e@127.0.0.1:54329/e2e"
+db-schemas = "public"
+db-anon-role = "anon"
+jwt-secret = "GANTI-DENGAN-SECRET-LOKAL"
+server-port = 3000

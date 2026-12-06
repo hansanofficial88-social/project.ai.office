@@ -1,0 +1,4 @@
+# Simpan teks dengan LF di repo dan working copy (skrip .sh wajib LF).
+* text=auto eol=lf
+*.png binary
+*.jpg binary

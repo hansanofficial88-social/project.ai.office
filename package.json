@@ -1,0 +1,12 @@
+{
+  "name": "ai-agent-office",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Agent Office (Hansan Social Space): kantor virtual 9 departemen AI dengan persetujuan manusia.",
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev",
+    "build": "npm --prefix apps/web run build",
+    "typecheck": "npm --prefix apps/web run typecheck",
+    "test": "npm --prefix apps/web test"
+  }
+}

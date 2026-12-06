@@ -1,0 +1,23 @@
+# Dependensi & hasil build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Rahasia — jangan pernah di-commit
+.env
+.env.*
+!.env.example
+
+# Keluaran uji
+.vitest/
+coverage/
+__pycache__/
+*.pyc
+test-results/
+playwright-report/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
