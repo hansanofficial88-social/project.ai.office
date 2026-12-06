@@ -9,12 +9,13 @@ export const AsgPill = ({ status }: { status: string }) => <span className={`pil
 export function useAsync<T>(fn: () => Promise<T>, deps: unknown[]) {
   const [state, set] = useState<{ data: T | null; error: string | null; loading: boolean }>({ data: null, error: null, loading: true })
   const seq = useRef(0)
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   const load = useCallback(() => {
     const n = ++seq.current
     set((s) => ({ ...s, loading: true }))
     fn().then((d) => { if (n === seq.current) set({ data: d, error: null, loading: false }) })
       .catch((e: Error) => { if (n === seq.current) set((s) => ({ data: s.data, error: e.message, loading: false })) })
+  // `deps` sengaja diteruskan dari pemanggil (pola hook generik); `fn` dibuat ulang tiap render.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps)
   useEffect(() => { load() }, [load])
   return { ...state, reload: load }

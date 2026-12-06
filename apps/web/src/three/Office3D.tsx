@@ -103,6 +103,7 @@ interface Goal { target: THREE.Vector3 | null; zoomRatio: number | null; az: num
 
 function Rig({ selectedSlug, onReady, onNear, ratioRef }: { selectedSlug: string | null; onReady: (h: OfficeHandle) => void; onNear: (n: boolean) => void; ratioRef: React.MutableRefObject<number> }) {
   const { camera, size, invalidate } = useThree()
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- instance OrbitControls (three-stdlib, bukan dependensi langsung)
   const controls = useRef<any>(null)
   const goal = useRef<Goal>({ target: null, zoomRatio: null, az: 0 })
   const [panMode, setPanMode] = useState(false)

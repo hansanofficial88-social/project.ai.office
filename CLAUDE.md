@@ -6,12 +6,16 @@ Bahasa UI dan komunikasi: Indonesia.
 ## Struktur
 - `apps/web/` — frontend React 19 + TS + Vite (`src/lib`, `src/pages`, `src/components`, `src/three`), uji di `tests/` (Vitest + PGlite/PG) dan `tests/ui/` (Playwright Python).
 - `supabase/migrations/` — migrasi berurutan; `supabase/seed.sql` — data referensi saja.
+- `tooling/eslint/` — konfigurasi dan dependensi ESLint.
+- `.github/workflows/ci.yml` — CI.
 - `scripts/e2e/` — stub auth, konfigurasi PostgREST, dan skrip reset untuk E2E lokal.
 - `docs/` — laporan uji per fase dan `docs/screenshots/<fase>/`.
 - Dokumen root: `ARCHITECTURE.md`, `WORKFLOW.md`, `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `DEVELOPMENT_ROADMAP.md`.
 
 ## Perintah (dari `apps/web/`, atau dari root lewat `npm run <x>`)
-`npm install` · `npm run typecheck` · `npm test` (PGlite; PG asli: `TEST_PG_URL=postgres://...`) · `npm run build` · `npm run dev`
+`npm install` · `npm run lint` · `npm run typecheck` · `npm test` (PGlite; PG asli: `TEST_PG_URL=postgres://...`) · `npm run build` · `npm run dev`
+ESLint ada di `tooling/eslint/` (paket terpisah dengan TypeScript 6.0 khusus parser; aplikasi tetap TypeScript 7). Pasang: `npm ci --prefix tooling/eslint`.
+CI: `.github/workflows/ci.yml` — semua langkah di atas harus lulus sebelum commit.
 
 ## Aturan keras
 1. Honest-state: tidak ada data contoh, sukses AI simulasi, atau angka karangan. Gagal ditampilkan sebagai gagal.

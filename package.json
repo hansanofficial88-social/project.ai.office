@@ -7,6 +7,8 @@
     "dev": "npm --prefix apps/web run dev",
     "build": "npm --prefix apps/web run build",
     "typecheck": "npm --prefix apps/web run typecheck",
+    "lint": "npm --prefix apps/web run lint",
+    "setup:lint": "npm --prefix tooling/eslint ci",
     "test": "npm --prefix apps/web test"
   }
 }

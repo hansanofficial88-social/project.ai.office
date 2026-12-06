@@ -15,7 +15,8 @@ Tanggal: 2026-12-06. Setiap kategori uji diberi label jenisnya agar tidak ada kl
 | `tests/concurrency.test.ts` (2) | Konkurensi dua sesi pada PostgreSQL 16 (keputusan ganda, handover ganda) | 2/2 lulus (dilewati pada PGlite) |
 | `tests/ui/e2e_phase2.py` | E2E browser (Chromium) → app → PostgREST → PG16 | 22/22 lulus |
 | `tests/ui/smoke.py`, `tests/ui/office3d.py` | UI dengan **respons Supabase ditiru** (regresi Fase 1/1.5) | 29/29 lulus (office3d) + smoke lulus |
-| `tsc --noEmit`, `vite build` | statis | lulus (ESLint belum dikonfigurasi di proyek) |
+| `tsc --noEmit`, `vite build` | statis | lulus |
+| `npm run lint` (ESLint 10, ditambahkan saat review) | statis | lulus, 0 peringatan |
 
 Total `npm test`: 82 lulus + 2 dilewati (PGlite); 84 lulus (PG16 dengan `TEST_PG_URL`).
 

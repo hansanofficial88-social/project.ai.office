@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Lint, typecheck, uji (PGlite), dan build. Tanpa rahasia: CI tidak menyentuh Supabase asli.
+  check:
+    name: lint · typecheck · test (PGlite) · build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: |
+            apps/web/package-lock.json
+            tooling/eslint/package-lock.json
+      - name: Pasang dependensi
+        run: |
+          npm ci --prefix apps/web
+          npm ci --prefix tooling/eslint
+      - name: Lint
+        run: npm run lint
+        working-directory: apps/web
+      - name: Typecheck
+        run: npm run typecheck
+        working-directory: apps/web
+      - name: Uji (PGlite)
+        run: npm test
+        working-directory: apps/web
+      - name: Build
+        run: npm run build
+        working-directory: apps/web
+
+  # Uji integrasi yang sama pada PostgreSQL 16 sungguhan (termasuk 2 uji konkurensi yang dilewati di PGlite).
+  # Ini Postgres biasa + stub skema auth, BUKAN Supabase.
+  test-pg16:
+    name: test (PostgreSQL 16)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_PG_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+        working-directory: apps/web
+      - name: Uji (PostgreSQL 16)
+        run: npm test
+        working-directory: apps/web
