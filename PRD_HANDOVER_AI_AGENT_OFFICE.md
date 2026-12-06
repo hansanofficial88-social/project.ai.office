@@ -71,7 +71,7 @@ owner/admin: memutuskan persetujuan, handover, selesaikan tugas, hapus lunak. ow
 6. Polling, bukan Realtime.
 7. Swa-persetujuan diizinkan secara default.
 8. Pembatalan lewat UI belum diuji otomatis (tercakup uji DB).
-9. ~~ESLint belum dikonfigurasi.~~ Sudah: ESLint + CI GitHub Actions (lihat README). Aturan React Compiler dan react-refresh sengaja tidak diaktifkan (alasan di `tooling/eslint/eslint.config.js`). Job CI belum pernah dijalankan di GitHub (repo belum di-push).
+9. ~~ESLint belum dikonfigurasi.~~ Sudah: ESLint + CI GitHub Actions (lihat README). Aturan React Compiler dan react-refresh sengaja tidak diaktifkan (alasan di `tooling/eslint/eslint.config.js`). CI lulus di GitHub (run 47661107571, commit dd210a0): job lint·typecheck·test(PGlite)·build dan job test PostgreSQL 16. Repo GitHub memakai format objek SHA-256.
 
 ## 10. Setup lokal
 ```
