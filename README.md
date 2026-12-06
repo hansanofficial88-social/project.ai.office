@@ -3,7 +3,8 @@
 Kantor virtual dengan 9 divisi AI untuk produksi konten (ide → naskah → suara → video → siap posting).
 Setiap keluaran divisi produksi **wajib disetujui manusia**. Tidak ada auto-publish. Tidak ada data contoh.
 
-**Status: Fase 2 selesai, menunggu review** (Task Center, Director deterministik, Approval Center, handover, Inbox, sinkronisasi 3D). Fase 3 belum dimulai.
+**Status: Fase 2 diterima dengan catatan (2026-12-06)** (Task Center, Director deterministik, Approval Center, handover, Inbox, sinkronisasi 3D). Fase 3 belum dimulai.
+Keputusan: `docs/PHASE_2_ACCEPTANCE.md`. Technical debt dan backlog: `docs/TECH_DEBT_AND_BACKLOG.md`.
 
 ## Menjalankan lokal (Docker)
 Butuh Docker Desktop. Dari root repo: `npm install`, `npm run db:start` (Supabase lengkap di Docker, migrasi + seed otomatis),

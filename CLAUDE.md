@@ -32,4 +32,5 @@ CI: `.github/workflows/ci.yml` — semua langkah di atas harus lulus sebelum com
 11. Ubah sesedikit mungkin; ikuti gaya yang ada (krem/navy/koral, Nunito, kartu membulat, mobile-first, target sentuh ≥ 44px, tanpa scroll horizontal).
 
 ## Gerbang fase
-Fase 2 menunggu review. **Jangan mulai Fase 3 sebelum pemilik menyatakan Fase 2 diterima.** Jangan mulai fase berikutnya tanpa perintah.
+Fase 2 **diterima dengan catatan** (2026-12-06, `docs/PHASE_2_ACCEPTANCE.md`). **Jangan mulai Fase 3 tanpa instruksi eksplisit pemilik.** Jangan mulai fase berikutnya tanpa perintah.
+Jangan ubah scope Fase 2. Migrasi 0003 ditunda; SD-1 tetap tercatat sebagai security debt. Prioritas dan backlog ada di `docs/TECH_DEBT_AND_BACKLOG.md` (dikerjakan hanya atas perintah).

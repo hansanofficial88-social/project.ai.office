@@ -23,13 +23,13 @@ React 19 + TypeScript + Vite Â· Supabase (Postgres, RLS, RPC SECURITY DEFINER) Â
 |---|---|---|
 | 1 | Fondasi: auth, skema, RLS, 9 departemen, dashboard | Selesai |
 | 1.5 | Kantor 3D `/kantor` (9 ruangan, 9 karakter, 8 status) | Selesai |
-| 2 | Task Management & Approval Engine | Selesai, **menunggu review** |
+| 2 | Task Management & Approval Engine | **Diterima dengan catatan** (2026-12-06), lihat `docs/PHASE_2_ACCEPTANCE.md` |
 | 3 | Integrasi AI (Claude + GPT), Director AI, log eksekusi | Belum |
 | 4 | Penyempurnaan 3D (gerak antar-ruangan dari event nyata) | Belum |
 | 5 | TTS, video, Storage, validasi unggahan | Belum |
 | 6 | Realtime, rate limit, hardening, E2E penuh | Belum |
 
-**Aturan: jangan mulai Fase 3 sebelum Fase 2 di-review dan disetujui.**
+**Aturan: Fase 2 sudah diterima, tetapi Fase 3 hanya dimulai atas instruksi eksplisit pemilik.** Security debt (SD-1, migrasi 0003 ditunda) dan backlog UX: `docs/TECH_DEBT_AND_BACKLOG.md`.
 
 ## 5. Fitur Fase 2 (ringkas)
 - Task Center `/tugas` (filter, cari, urut), Buat/Ubah `/tugas/baru`, Detail `/tugas/:id` (ringkasan, alur kerja, hasil & versi, handover, timeline).
