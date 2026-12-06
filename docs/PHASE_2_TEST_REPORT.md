@@ -32,10 +32,11 @@ Total `npm test`: 82 lulus + 2 dilewati (PGlite); 84 lulus (PG16 dengan `TEST_PG
 | UI: login Owner, Dashboard, `/kantor` | Browser (Chromium, GPU Intel ANGLE/D3D11) → Vite dev → Supabase lokal | login lulus; Dashboard jujur (0 tugas, 9 departemen); 3D: 9 ruangan, 9 karakter, label SIMULASI; tanpa error konsol. Screenshot: `docs/screenshots/local-docker/` |
 
 Perbedaan dibanding PostgREST + PG16 lokal sebelumnya:
-1. **Temuan keamanan (rendah):** di Supabase, role `authenticated` (dan `anon`) mendapat hak default `TRUNCATE`, `TRIGGER`, `REFERENCES` pada tabel `public`. Migrasi 0002 hanya mencabut `INSERT/UPDATE/DELETE`, jadi `authenticated` masih memegang `TRUNCATE` pada `tasks`. Tidak dapat dipakai lewat PostgREST (tidak ada operasi TRUNCATE di API), tetapi bertentangan dengan prinsip hak minimum. Perbaikan yang diusulkan: migrasi baru `0003` yang mencabut hak tersebut dari `anon`/`authenticated` pada tabel alur kerja. **Belum dikerjakan** (menunggu persetujuan).
+1. **Temuan keamanan (rendah, S-1):** di Supabase, role `authenticated` mendapat hak default `TRUNCATE`, `TRIGGER`, `REFERENCES` pada tabel `public` (diperiksa ulang: ke-22 tabel; `anon` tidak memegangnya — koreksi atas versi sebelumnya laporan ini). Migrasi 0002 hanya mencabut `INSERT/UPDATE/DELETE`, jadi `authenticated` masih memegang `TRUNCATE` pada `tasks`. Tidak dapat dipakai lewat PostgREST (tidak ada operasi TRUNCATE di API), tetapi bertentangan dengan prinsip hak minimum. Perbaikan yang diusulkan: migrasi baru `0003` yang mencabut hak tersebut dari `anon`/`authenticated` pada tabel alur kerja. **Belum dikerjakan** (menunggu persetujuan).
 2. Versi Postgres Supabase lokal 17 (sebelumnya diuji di 16 dan PGlite): tidak ada perbedaan perilaku yang terdeteksi.
 3. Catatan UX (bukan regresi): pada lebar 1024 px kanvas `/kantor` hanya ~300 px sehingga denah terpotong; 1280 px, 1366 px, dan 375 px normal. Lebar 1024 belum pernah diuji di Fase 1.5.
-4. Belum diuji di lingkungan ini: Realtime (aplikasi masih polling), Storage, email konfirmasi (dimatikan di lokal), E2E Playwright Python (`tests/ui/*.py` masih memakai jalur `/tmp`), alur UI penuh klik demi klik.
+4. Belum diuji di lingkungan ini: Realtime (aplikasi masih polling), Storage, email konfirmasi (dimatikan di lokal), E2E Playwright Python (`tests/ui/*.py` masih memakai jalur `/tmp`).
+5. Alur UI penuh klik demi klik (Owner + Member, login sungguhan) sudah dijalankan pada Supabase lokal: lihat **`docs/PHASE_2_FINAL_REPORT.md`** (kriteria penerimaan, 15 skenario, temuan S-1/S-2 dan F-UX1–F-UX6). Screenshot: `docs/screenshots/ui-e2e-lokal/`.
 
 ## 15 skenario wajib → uji
 | # | Skenario | Uji (tests/workflow.test.ts, DB) | Juga di E2E |
@@ -97,5 +98,5 @@ Tangkapan layar tiap modul: `docs/screenshots/phase2/` (desktop 1280px: 01–27;
 5. Status karakter Inbox tetap IDLE (tidak ada penugasan Inbox).
 6. Pembaruan lewat polling 30 detik + refresh setelah mutasi; Realtime di Fase 6.
 7. Akun pertama otomatis Owner; swa-persetujuan diizinkan secara default (setting `approvals.allow_self_approval`).
-8. Skenario 10, 11, 14 tidak diulang di E2E browser (tercakup uji DB); pembatalan lewat UI belum diuji otomatis.
+8. Skenario 10, 11, 14 tidak diulang di E2E browser otomatis (tercakup uji DB). Pembatalan lewat UI (14) sudah diuji manual di Supabase lokal; 11 tetap hanya uji DB.
 9. Sesi E2E memakai JWT yang disuntikkan, bukan login Supabase Auth.
