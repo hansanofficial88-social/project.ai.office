@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "node ../../tooling/eslint/node_modules/eslint/bin/eslint.js -c ../../tooling/eslint/eslint.config.js --max-warnings 0 .",
     "test": "vitest run",
+    "test:supabase": "vitest run --config vitest.live.config.ts",
     "preview": "vite preview"
   },
   "dependencies": {

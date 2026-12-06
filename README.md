@@ -16,6 +16,7 @@ Tanpa variabel env, aplikasi menampilkan peringatan konfigurasi, bukan data pals
 ## Perintah
 - `npm run typecheck`, `npm run build`
 - `npm run lint` — ESLint (konfigurasi di `tooling/eslint/`; pasang sekali dengan `npm ci --prefix tooling/eslint`). Paket terpisah karena typescript-eslint belum mendukung TypeScript 7.
+- `npm run test:supabase` — uji ulang Fase 2 terhadap **Supabase asli** (Auth sungguhan, anon key + RLS). Butuh `.env` dan `.env.live`; tidak dijalankan CI. Panduan: `docs/SUPABASE_SETUP.md`.
 - CI (`.github/workflows/ci.yml`): lint, typecheck, uji PGlite, build, dan uji pada PostgreSQL 16. Tidak menyentuh Supabase asli.
 - `npm test` — 82 lulus + 2 dilewati pada PGlite (Postgres WASM); dengan `TEST_PG_URL=postgres://…` pada PostgreSQL 16 sungguhan: 84 lulus (termasuk 2 uji konkurensi). Bukan uji terhadap Supabase.
 - `python3 tests/ui/smoke.py` dan `python3 tests/ui/office3d.py` — uji UI Chromium (respons Supabase ditiru hanya di uji ini; perlu `playwright`; jalankan `vite --port 5173` dengan env uji). Lihat `docs/PHASE_1_5_TEST_REPORT.md`.

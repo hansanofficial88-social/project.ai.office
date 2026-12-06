@@ -15,6 +15,7 @@ Bahasa UI dan komunikasi: Indonesia.
 ## Perintah (dari `apps/web/`, atau dari root lewat `npm run <x>`)
 `npm install` · `npm run lint` · `npm run typecheck` · `npm test` (PGlite; PG asli: `TEST_PG_URL=postgres://...`) · `npm run build` · `npm run dev`
 ESLint ada di `tooling/eslint/` (paket terpisah dengan TypeScript 6.0 khusus parser; aplikasi tetap TypeScript 7). Pasang: `npm ci --prefix tooling/eslint`.
+Supabase asli: `npm run test:supabase` (akun uji di `apps/web/.env.live`, tidak pernah di-commit; panduan `docs/SUPABASE_SETUP.md`).
 CI: `.github/workflows/ci.yml` — semua langkah di atas harus lulus sebelum commit.
 
 ## Aturan keras
