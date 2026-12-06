@@ -5,7 +5,12 @@ Setiap keluaran divisi produksi **wajib disetujui manusia**. Tidak ada auto-publ
 
 **Status: Fase 2 selesai, menunggu review** (Task Center, Director deterministik, Approval Center, handover, Inbox, sinkronisasi 3D). Fase 3 belum dimulai.
 
-## Menjalankan
+## Menjalankan lokal (Docker)
+Butuh Docker Desktop. Dari root repo: `npm install`, `npm run db:start` (Supabase lengkap di Docker, migrasi + seed otomatis),
+isi `apps/web/.env` dari `npx supabase status`, `npm run db:users` (akun Owner + Member uji), lalu `npm run dev`.
+Rincian: `docs/SUPABASE_SETUP.md` bagian A.
+
+## Menjalankan dengan Supabase cloud/server
 1. Buat proyek Supabase. Jalankan berurutan: `supabase/migrations/0001_foundation.sql`, `0002_workflow_engine.sql`, lalu `supabase/seed.sql`.
 2. `cp .env.example apps/web/.env` dan isi `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`.
 3. `cd apps/web && npm install && npm run dev`

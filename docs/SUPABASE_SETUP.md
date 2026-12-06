@@ -1,6 +1,44 @@
 # Setup & Verifikasi Fase 2 di Supabase asli
 
-Panduan ini menyiapkan proyek Supabase, menjalankan aplikasi terhadapnya, lalu menjalankan uji ulang
+Dua cara menjalankan Supabase sungguhan (Auth/GoTrue, PostgREST, Realtime, Storage):
+- **A. Lokal di Docker (cara utama saat ini).** Stack Supabase lengkap di komputer sendiri lewat Supabase CLI.
+- **B. Proyek cloud/VPS.** Langkah 0–9 di bawah. Dipakai nanti bila pindah ke server.
+
+## A. Lokal dengan Docker (Supabase CLI)
+Prasyarat: Docker Desktop berjalan (Windows: backend WSL2), Node 22+. Dari root repo:
+```
+npm install                 # memasang Supabase CLI (devDependency root)
+npm run db:start            # stack Supabase di Docker; menerapkan 0001 → 0002 → seed.sql otomatis
+```
+Pertama kali mengunduh image (~1–2 GB). Setelah jalan:
+
+| Layanan | URL |
+|---|---|
+| API (dipakai aplikasi) | http://127.0.0.1:54321 |
+| Studio (admin DB) | http://127.0.0.1:54323 |
+| Mailpit (email Auth lokal) | http://127.0.0.1:54324 |
+
+Isi `apps/web/.env` dengan URL API dan **anon key** dari `npx supabase status` (kunci dev bawaan lokal), lalu:
+```
+npm run db:users            # buat Owner (akun pertama) + Member uji; sandi acak disimpan di apps/web/.env.live
+npm run test:supabase       # 12 pemeriksaan alur Fase 2 terhadap stack lokal
+npm run dev                 # http://localhost:5173 — masuk dengan akun Owner dari apps/web/.env.live
+```
+Perintah lain: `npm run db:status`, `npm run db:stop` (data tetap di volume Docker),
+`npm run db:reset` (hapus semua data, terapkan ulang migrasi + seed; lalu `npm run db:users` lagi).
+
+Konfigurasi: `supabase/config.jsonc`. Analytics, Edge Runtime, dan Vector dimatikan untuk menghemat RAM
+(Edge Runtime dinyalakan saat Fase 3). Pendaftaran publik tetap aktif di lokal agar mudah menguji;
+di server matikan (langkah 6 di bawah). Postgres lokal versi 17.
+
+Ke VPS nanti: jalankan Supabase self-hosted (docker compose resmi) atau proyek cloud, terapkan migrasi yang sama
+(`supabase db push` atau SQL Editor), lalu ganti nilai `apps/web/.env`. Tidak ada perubahan kode.
+
+---
+
+## B. Proyek Supabase cloud / server
+
+Bagian ini menyiapkan proyek Supabase, menjalankan aplikasi terhadapnya, lalu menjalankan uji ulang
 (`npm run test:supabase`) yang memakai **Supabase Auth sungguhan** dan API publik (anon key + RLS), persis seperti browser.
 
 > **Rahasia**: semua nilai kunci dan kata sandi hanya ditulis di file lokal `apps/web/.env` dan `apps/web/.env.live`

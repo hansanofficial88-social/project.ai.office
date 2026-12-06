@@ -9,6 +9,15 @@
     "typecheck": "npm --prefix apps/web run typecheck",
     "lint": "npm --prefix apps/web run lint",
     "setup:lint": "npm --prefix tooling/eslint ci",
-    "test": "npm --prefix apps/web test"
+    "test": "npm --prefix apps/web test",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status",
+    "db:reset": "supabase db reset",
+    "db:users": "node scripts/local/create-test-users.mjs",
+    "test:supabase": "npm --prefix apps/web run test:supabase"
+  },
+  "devDependencies": {
+    "supabase": "^3.5.0"
   }
 }

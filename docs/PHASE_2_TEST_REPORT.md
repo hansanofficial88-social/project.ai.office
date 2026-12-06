@@ -3,7 +3,8 @@
 Tanggal: 2026-12-06. Setiap kategori uji diberi label jenisnya agar tidak ada klaim berlebihan.
 
 ## Ringkasan jujur
-- **Belum ada satu pun uji terhadap Supabase asli** (GoTrue/Auth, Realtime, Storage, RLS di infrastruktur Supabase). Migrasi dan RPC diuji pada **PostgreSQL 16 dan PGlite** dengan stub skema `auth` (`scripts/e2e/auth-stub.sql`).
+- **Pembaruan review (2026-12-06): diuji pada stack Supabase sungguhan yang berjalan lokal di Docker** (Supabase CLI 3.5.0: GoTrue v2.199.0, PostgREST v16.6, Kong, Postgres 17.12). Lihat bagian "Supabase lokal (Docker)" di bawah. **Belum** diuji pada proyek Supabase cloud atau VPS.
+- Hasil awal Fase 2: migrasi dan RPC diuji pada **PostgreSQL 16 dan PGlite** dengan stub skema `auth` (`scripts/e2e/auth-stub.sql`).
 - Uji browser E2E berjalan terhadap **PostgREST 12.2.3 + PostgreSQL 16 sungguhan**, dengan sesi login yang **disuntikkan** (JWT HS256 buatan sendiri). Login/pendaftaran Supabase Auth **tidak** diuji.
 - Hasil kerja departemen dikirim **manual** (belum ada AI, Fase 3).
 
@@ -19,6 +20,22 @@ Tanggal: 2026-12-06. Setiap kategori uji diberi label jenisnya agar tidak ada kl
 | `npm run lint` (ESLint 10, ditambahkan saat review) | statis | lulus, 0 peringatan |
 
 Total `npm test`: 82 lulus + 2 dilewati (PGlite); 84 lulus (PG16 dengan `TEST_PG_URL`).
+
+## Supabase lokal (Docker) — review
+| Pemeriksaan | Jenis uji | Hasil |
+|---|---|---|
+| `supabase start` / `db reset`: 0001 → 0002 → seed | Migrasi pada Postgres 17 Supabase (dengan skema `auth` asli GoTrue) | lulus, tanpa error |
+| `npm run db:users` | Pendaftaran lewat Supabase Auth sungguhan; peran dari trigger `handle_new_user` | Owner = `owner`, akun kedua = `member` |
+| `npm run test:supabase` (`tests/supabase-live/fase2.live.ts`) | Auth sungguhan (login sandi) → Kong → PostgREST → RLS/RPC, anon key, tanpa respons tiruan | **12/12 lulus**, juga diulang dari `db reset` |
+| PATCH langsung `tasks` oleh member | API publik | ditolak `42501 permission denied` (berasal dari grant DB) |
+| Pembersihan | — | tugas uji `COMPLETED` lalu dihapus-lunak; audit tetap tercatat |
+| UI: login Owner, Dashboard, `/kantor` | Browser (Chromium, GPU Intel ANGLE/D3D11) → Vite dev → Supabase lokal | login lulus; Dashboard jujur (0 tugas, 9 departemen); 3D: 9 ruangan, 9 karakter, label SIMULASI; tanpa error konsol. Screenshot: `docs/screenshots/local-docker/` |
+
+Perbedaan dibanding PostgREST + PG16 lokal sebelumnya:
+1. **Temuan keamanan (rendah):** di Supabase, role `authenticated` (dan `anon`) mendapat hak default `TRUNCATE`, `TRIGGER`, `REFERENCES` pada tabel `public`. Migrasi 0002 hanya mencabut `INSERT/UPDATE/DELETE`, jadi `authenticated` masih memegang `TRUNCATE` pada `tasks`. Tidak dapat dipakai lewat PostgREST (tidak ada operasi TRUNCATE di API), tetapi bertentangan dengan prinsip hak minimum. Perbaikan yang diusulkan: migrasi baru `0003` yang mencabut hak tersebut dari `anon`/`authenticated` pada tabel alur kerja. **Belum dikerjakan** (menunggu persetujuan).
+2. Versi Postgres Supabase lokal 17 (sebelumnya diuji di 16 dan PGlite): tidak ada perbedaan perilaku yang terdeteksi.
+3. Catatan UX (bukan regresi): pada lebar 1024 px kanvas `/kantor` hanya ~300 px sehingga denah terpotong; 1280 px, 1366 px, dan 375 px normal. Lebar 1024 belum pernah diuji di Fase 1.5.
+4. Belum diuji di lingkungan ini: Realtime (aplikasi masih polling), Storage, email konfirmasi (dimatikan di lokal), E2E Playwright Python (`tests/ui/*.py` masih memakai jalur `/tmp`), alur UI penuh klik demi klik.
 
 ## 15 skenario wajib → uji
 | # | Skenario | Uji (tests/workflow.test.ts, DB) | Juga di E2E |
